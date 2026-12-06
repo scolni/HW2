@@ -23,9 +23,6 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-    /*
-     * @pre: token != null
-     */
     public static String normalizeWord(String token) {
         boolean hasLetter = false;
         boolean allDigits = !token.isEmpty();
@@ -47,11 +44,7 @@ public class BigramModel {
         return null;
     }
 
-    /*
-     * @pre: vocabulary != null
-     * @post: $ret = the index of word in vocabulary, or ELEMENT_NOT_FOUND if
-     * word is null or does not appear in it
-     */
+
     public static int findIndex(String[] vocabulary, String word) {
         if (word == null) {
             return ELEMENT_NOT_FOUND;
@@ -205,12 +198,6 @@ public class BigramModel {
         mBigramCounts = counts;
     }
 
-    /*
-     * @pre: sentence is in lowercase
-     * @pre: the method initModel was called (the language model is initialized)
-     * @pre: each two words in the sentence are separated with a single space
-     * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
-     */
     public boolean isLegalSentence(String sentence) { // Question 5
         if (sentence.isEmpty()) {
             return true;
